@@ -1,0 +1,138 @@
+:root {
+  --navy: #062b4d;
+  --navy-deep: #04233f;
+  --ring-off: rgba(91, 132, 166, 0.40);
+  --ring-on: #ffda45;
+  --white: #ffffff;
+  --accent: #ef233c;
+}
+
+* { box-sizing: border-box; }
+
+/* يضمن أن خاصية hidden تعمل دائماً */
+[hidden] { display: none !important; }
+
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--navy-deep);
+  color: var(--white);
+  font-family: Cairo, Arial, sans-serif;
+}
+
+.screen {
+  min-height: 100vh;
+  padding: clamp(28px, 5vw, 78px) clamp(18px, 5vw, 80px) 34px;
+  background: radial-gradient(circle at 50% 42%, #0a3458 0%, var(--navy) 48%, var(--navy-deep) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heading { text-align: center; width: 100%; }
+.english-title {
+  margin: 0 0 10px;
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: clamp(1rem, 2.6vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: .02em;
+  direction: ltr;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 5vw, 4.1rem);
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.display-area {
+  position: relative;
+  width: min(88vw, 760px);
+  margin: clamp(42px, 8vh, 105px) auto 20px;
+}
+
+.light-grid {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-auto-rows: auto;
+  gap: clamp(13px, 2.2vw, 28px);
+}
+
+.light {
+  aspect-ratio: 1;
+  border: clamp(6px, .8vw, 10px) solid var(--ring-off);
+  border-radius: 50%;
+  background: rgba(4, 35, 63, .28);
+  transition: border-color .35s ease, background .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+.light.on {
+  border-color: transparent;
+  background: url("assets/IconOn-V1.png") center / contain no-repeat;
+  box-shadow: none;
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, .85));
+}
+
+/* الباركود يشغل فراغ 4×4 في منتصف الشبكة (الأعمدة 3-6، الصفوف 4-7)
+   8 أعمدة × 10 صفوف = 80 خانة - 16 للباركود = 64 مصباحاً */
+
+.qr-card {
+  grid-column: 3 / span 4;
+  grid-row: 4 / span 4;
+  align-self: stretch;
+  justify-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 12px;
+  background: var(--white);
+  border-radius: 9px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.22);
+  overflow: hidden;
+}
+
+/* العناصر الداخلية مطلقة حتى لا تؤثر على ارتفاع صفوف الشبكة */
+.qr-placeholder,
+.qr-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.qr-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  border: 12px solid var(--navy);
+  font: 800 clamp(2rem, 8vw, 4rem)/1 Montserrat, sans-serif;
+  background: repeating-linear-gradient(45deg, #fff 0 8px, #e4ebf1 8px 12px);
+}
+.qr-image {
+  object-fit: contain;
+  border: 12px solid var(--navy);
+  background: #fff;
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: clamp(35px, 7vh, 78px);
+}
+.brand-logo {
+  display: block;
+  mix-blend-mode: lighten;
+  width: clamp(140px, 22vw, 260px);
+  height: auto;
+}
+.connection { margin: 18px 0 0; opacity: .6; font-size: .8rem; }
+
+@media (max-width: 560px) {
+  .display-area { width: 94vw; }
+  .light-grid { width: 100%; gap: 10px; }
+  .light { border-width: 5px; }
+  .qr-card { padding: 8px; }
+  .qr-placeholder,
+  .qr-image { border-width: 8px; }
+}

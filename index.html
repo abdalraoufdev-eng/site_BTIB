@@ -1,12 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Test Hosting</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  <title>QR Lights Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1>Hosting Test Works</h1>
-  <p>Render deployment test is running.</p>
+  <main class="screen" aria-live="polite">
+    <header class="heading">
+      <p class="english-title">SCAN THE QR AND BE THE FIRST TO KNOW</p>
+      <h1>امسح الـ QR وكن أول من يسمع</h1>
+    </header>
+
+    <section class="display-area" aria-label="منطقة المصابيح ورمز التسجيل">
+      <section class="light-grid" id="lightGrid" aria-label="لوحة المصابيح">
+        <section class="qr-card" aria-label="رمز التسجيل">
+          <div class="qr-placeholder" id="qrPlaceholder">QR</div>
+          <img id="qrImage" class="qr-image" alt="رمز QR للتسجيل" hidden />
+        </section>
+      </section>
+    </section>
+
+    <footer class="brand" aria-label="الشعار">
+      <img src="assets/v2.png" alt="شعار ATIB" class="brand-logo" />
+    </footer>
+
+    <p class="connection" id="connectionStatus">جاري الاتصال بالخدمة...</p>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
