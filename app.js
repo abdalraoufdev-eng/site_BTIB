@@ -120,3 +120,32 @@ async function refreshState() {
 refreshState();
 setInterval(refreshState, CONFIG.pollMs);
 document.querySelectorAll(".light").length
+
+const fullscreenButton = document.getElementById("fullscreenButton");
+
+async function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    console.error("Fullscreen error:", error);
+  }
+}
+
+function updateFullscreenButton() {
+  const isFullscreen = Boolean(document.fullscreenElement);
+  fullscreenButton.textContent = isFullscreen
+    ? "الخروج من ملء الشاشة"
+    : "ملء الشاشة";
+  fullscreenButton.setAttribute(
+    "aria-label",
+    isFullscreen ? "الخروج من ملء الشاشة" : "تشغيل ملء الشاشة"
+  );
+}
+
+fullscreenButton.addEventListener("click", toggleFullscreen);
+document.addEventListener("fullscreenchange", updateFullscreenButton);
+updateFullscreenButton();
